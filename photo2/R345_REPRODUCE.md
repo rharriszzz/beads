@@ -8,6 +8,8 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python photo2/r345/render.py
 
 This loads the saved configuration, frozen R344 pattern and coordinates, and image-derived spline; emits all2,704 bead transforms and the reusable original rounded CSG shape; independently diagnoses geometric contact candidates; runs POV-Ray; then creates the side-by-side image, transparent geometry layer, photographic alignment overlay, four enlarged comparison crops, repeat-index overview and signed-neighbor detail. Default rendering is2540×3182, with four POV-Ray threads and antialias jitter disabled. No network, image-generation service or GUI is required.
 
+**WSL renderer choice.** The December 2026 LTO + PGO build reduced the full R345 render from 65.97 to 57.75 seconds on the tested machine. Its decoded image differed from the installed native build at 104 pixels and from the checked-in R345 reference at 164 of 8,082,280 pixels. Use the historical renderer environment for exact replay. [Build flags, camera fix, timings and pixel comparisons](https://github.com/rharriszzz/navier-stokes-vortex-lab/blob/741c4680d04737b65b70aa611fb1bcb15ebfacb8/docs/rendering/POVRAY_WSL_PROFILING.md)
+
 Run a fresh full render and exact19-artifact replay comparison:
 
 ```bash
