@@ -95,7 +95,7 @@ of this promotion.
 
 ## Small local checks
 
-Python 3.10+ and Node 20+ suffice for the maintained tools and static site:
+Python 3.11+ and Node 24 LTS suffice for the maintained tools and static site:
 
 ```sh
 python3 -m unittest discover -s tests -v
