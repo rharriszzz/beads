@@ -1,21 +1,15 @@
 # Setup Guide
 
-## Prerequisites
-- Python 3.11 (used for tests/CLI here).
-- pip (`python3.11 -m ensurepip` if missing).
-- (Optional) virtual environment if you prefer isolation.
-- Matplotlib cache paths should be writable to avoid fontconfig warnings.
-
 ## Install dependencies
-From repo root:
-```
-python3.11 -m pip install -r image-to-pattern/requirements.txt
-```
-If using a venv:
-```
-python3.11 -m venv .venv
+
+Use Python 3.14 with Tk support. From the repository root, create the
+environment once and activate it in each new shell.
+
+```sh
+python3.14 -m venv .venv
 source .venv/bin/activate
-python3.11 -m pip install -r image-to-pattern/requirements.txt
+python -m pip install -r image-to-pattern/requirements.txt
+python -m pip check
 ```
 
 ## Environment (Matplotlib cache)
@@ -33,7 +27,7 @@ Direnv quickstart:
 ## Running the pipeline CLI
 From repo root:
 ```
-python3.11 image-to-pattern/image_to_pattern/cli.py --image beads-photo-2.jpg \
+python image-to-pattern/image_to_pattern/cli.py --image beads-photo-2.jpg \
   --expected-beads 672 \
   --color-config beads-photo-2.json
 ```
@@ -46,28 +40,28 @@ python3.11 image-to-pattern/image_to_pattern/cli.py --image beads-photo-2.jpg \
 ```
 XDG_CACHE_HOME=./image-to-pattern/debug-output/mpl-cache \
 MPLCONFIGDIR=./image-to-pattern/debug-output/mpl-cache \
-python3.11 image-to-pattern/color_config_gui.py --image beads-photo-2.jpg --config beads-photo-2.json
+python image-to-pattern/color_config_gui.py --image beads-photo-2.jpg --config beads-photo-2.json
 ```
 - Manage colors, draw rectangles, preview mask/overlay, swatches.
 - Save to JSON; overlaps are checked on save.
 
 ### Terminal editor
 ```
-python3.11 image-to-pattern/color_config_editor.py --image beads-photo-2.jpg --config beads-photo-2.json
+python image-to-pattern/color_config_editor.py --image beads-photo-2.jpg --config beads-photo-2.json
 ```
 - Menu-driven; draw rectangles in a matplotlib window.
 - Optional overlap resolution command `(o)`.
 
 ### Generate masks/overlays from config
 ```
-python3.11 image-to-pattern/color_masks_from_config.py beads-photo-2.json --outdir image-to-pattern/debug-output
+python image-to-pattern/color_masks_from_config.py beads-photo-2.json --outdir image-to-pattern/debug-output
 ```
 - Writes per-color mask PNGs and overlays (`other` mask included).
 
 ## Tests
 Run the full suite:
 ```
-python3.11 -m unittest discover -s image-to-pattern/tests
+python -m unittest discover -s image-to-pattern/tests
 ```
 
 ## Notes / gotchas
@@ -77,18 +71,13 @@ python3.11 -m unittest discover -s image-to-pattern/tests
 
 ## Tk/Tkinter setup for GUI
 - The GUI (`color_config_gui.py`) needs a Python build with Tk support. If you see `RuntimeError: Tkinter/TkAgg backend not available`, install Tkinter for your Python:
-  - MacPorts: `sudo port install py311-tkinter` (matching your Python version).
-  - Homebrew Python usually bundles Tk; if not, reinstall `python@3.11` or `python-tk@3.11`.
-- Recreate venv (if used) with the Tk-enabled Python:
-  ```
-  rm -rf .venv
-  python3.11 -m venv .venv
-  source .venv/bin/activate
-  python3.11 -m pip install -r image-to-pattern/requirements.txt
-  ```
+  - MacPorts: `sudo port install py314-tkinter` (matching your Python version).
+  - Homebrew users can install `python-tk@3.14`.
+- If you change Python installations, move the old environment aside and
+  repeat the setup steps with the Tk-enabled interpreter.
 - Verify Tk works:
   ```
-  python3.11 - <<'PY'
+  python - <<'PY'
   import tkinter
   print("Tk OK:", tkinter.TkVersion)
   PY
